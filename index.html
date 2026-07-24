@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bello Academy — A+ SMC/ICT Trading System</title>
+<meta name="description" content="Bello Academy — a disciplined SMC/ICT trading framework for XAUUSD by @BelloQuantAI. The A+ Strategy checklist, risk rules, and psychology framework.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --panel:#111113;
+    --panel-2:#16161a;
+    --line:#2a2a2f;
+    --gold:#d4af37;
+    --gold-soft:#f0d878;
+    --green:#3ecf8e;
+    --red:#e5484d;
+    --text:#e9e9ec;
+    --muted:#8a8a93;
+  }
+  *{ font-family:'Space Grotesk', sans-serif; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  body{ background:var(--bg); color:var(--text); }
+  .grid-glow{
+    background-image:
+      linear-gradient(rgba(212,175,55,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 10%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 10%, transparent 75%);
+  }
+  .ticker-track{ animation: ticker 28s linear infinite; }
+  @keyframes ticker{ 0%{ transform: translateX(0);} 100%{ transform: translateX(-50%);} }
+  .glow-text{ text-shadow: 0 0 40px rgba(212,175,55,0.35); }
+  .card{ background: var(--panel); border:1px solid var(--line); }
+  .card:hover{ border-color: rgba(212,175,55,0.4); }
+  .chip{ transition: all .18s ease; }
+  ::selection{ background: rgba(212,175,55,0.35); }
+  input, textarea{ background: var(--panel-2); border:1px solid var(--line); color:var(--text); }
+  input:focus, textarea:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,0.15); }
+  input::placeholder, textarea::placeholder{ color:#5c5c64; }
+  .verdict-dot{ box-shadow:0 0 12px currentColor; }
+  @media (prefers-reduced-motion: reduce){ .ticker-track{ animation:none; } }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ================= NAV ================= -->
+<header class="sticky top-0 z-50 border-b border-[var(--line)]/80 bg-[var(--bg)]/85 backdrop-blur-md">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5">
+      <svg width="26" height="26" viewBox="0 0 256 256" class="shrink-0">
+        <path d="M 256 256 L 128 256 L 0 128 L 128 128 Z" fill="#d4af37"/>
+        <path d="M 256 128 L 128 128 L 0 0 L 128 0 Z" fill="#f0d878"/>
+      </svg>
+      <span class="font-semibold tracking-tight text-[15px]">Bello <span class="text-[var(--gold-soft)]">Academy</span></span>
+    </a>
+    <nav class="hidden sm:flex items-center gap-7 text-sm text-[var(--muted)]">
+      <a href="#rules" class="hover:text-[var(--gold-soft)] transition-colors">Rules</a>
+      <a href="#checklist" class="hover:text-[var(--gold-soft)] transition-colors">Checklist</a>
+      <a href="#psychology" class="hover:text-[var(--gold-soft)] transition-colors">Psychology</a>
+      <a href="#contact" class="hover:text-[var(--gold-soft)] transition-colors">Contact</a>
+    </nav>
+    <a href="#contact" class="text-sm font-medium bg-[var(--gold)] text-black px-4 py-2 rounded-lg hover:bg-[var(--gold-soft)] transition-colors">Get in touch</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="top" class="relative overflow-hidden">
+  <div class="absolute inset-0 grid-glow"></div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-14 text-center">
+    <div class="inline-flex items-center gap-2 mono text-xs text-[var(--gold-soft)] border border-[var(--gold)]/30 bg-[var(--gold)]/5 rounded-full px-3 py-1 mb-7">
+      <span class="w-1.5 h-1.5 rounded-full bg-[var(--green)] verdict-dot"></span>
+      XAUUSD · SMC / ICT FRAMEWORK
+    </div>
+    <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.08] glow-text">
+      Trade Gold with a<br class="hidden sm:block"> <span class="text-[var(--gold-soft)]">system</span>, not emotion.
+    </h1>
+    <p class="mt-6 text-[var(--muted)] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      The A+ Strategy is a strict SMC/ICT checklist — bias, liquidity, structure, displacement, POI, and a fixed 1:3 risk-to-reward. If it's not A+, it's not a trade.
+    </p>
+    <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="#checklist" class="w-full sm:w-auto text-sm font-semibold bg-[var(--gold)] text-black px-6 py-3 rounded-xl hover:bg-[var(--gold-soft)] transition-colors">View the checklist</a>
+      <a href="#contact" class="w-full sm:w-auto text-sm font-semibold border border-[var(--line)] px-6 py-3 rounded-xl hover:border-[var(--gold)]/50 transition-colors">Follow @BelloQuantAI</a>
+    </div>
+  </div>
+
+  <!-- ticker -->
+  <div class="relative border-y border-[var(--line)] bg-[var(--panel)] overflow-hidden py-3">
+    <div class="ticker-track flex whitespace-nowrap mono text-xs text-[var(--muted)]">
+      <span class="flex items-center gap-10 px-5">
+        <span>4H BIAS &nbsp;→&nbsp; <span class="text-[var(--green)]">BULLISH</span></span>
+        <span>LIQUIDITY &nbsp;→&nbsp; SWEPT</span>
+        <span>CHoCH &nbsp;→&nbsp; <span class="text-[var(--green)]">CONFIRMED</span></span>
+        <span>DISPLACEMENT &nbsp;→&nbsp; <span class="text-[var(--green)]">YES</span></span>
+        <span>RR &nbsp;→&nbsp; <span class="text-[var(--gold-soft)]">1:3</span></span>
+        <span>VERDICT &nbsp;→&nbsp; <span class="text-[var(--gold-soft)]">A+ EXECUTE</span></span>
+      </span>
+      <span class="flex items-center gap-10 px-5" aria-hidden="true">
+        <span>4H BIAS &nbsp;→&nbsp; <span class="text-[var(--green)]">BULLISH</span></span>
+        <span>LIQUIDITY &nbsp;→&nbsp; SWEPT</span>
+        <span>CHoCH &nbsp;→&nbsp; <span class="text-[var(--green)]">CONFIRMED</span></span>
+        <span>DISPLACEMENT &nbsp;→&nbsp; <span class="text-[var(--green)]">YES</span></span>
+        <span>RR &nbsp;→&nbsp; <span class="text-[var(--gold-soft)]">1:3</span></span>
+        <span>VERDICT &nbsp;→&nbsp; <span class="text-[var(--gold-soft)]">A+ EXECUTE</span></span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RULES ================= -->
+<section id="rules" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+  <div class="mb-10">
+    <p class="mono text-xs text-[var(--gold-soft)] mb-2">01 — TRADING RULES</p>
+    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">The A+ Trading Rules & Conditions</h2>
+    <p class="text-[var(--muted)] mt-2 max-w-2xl">Ten conditions. Every one has to line up before risk goes on the chart.</p>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-4">
+
+    <div class="card rounded-2xl p-5 transition-colors">
+      <p class="mono text-xs text-[var(--gold-soft)] mb-2">01</p>
+      <h3 class="font-semibold mb-2">Risk Management</h3>
+      <ul class="text-sm text-[var(--muted)] space-y-1.5">
+        <li>Only take A+ setups — no exceptions</li>
+        <li>Minimum risk-to-reward: 1:3</li>
+        <li>If it isn't A+, skip the trade</li>
+        <li>Never chase price — wait for confirmation</li>
+      </ul>
+    </div>
+
+    <div class="card rounded-2xl p-5 transition-colors">
+      <p class="mono text-xs text-[var(--gold-soft)] mb-2">02</p>
+      <h3 class="font-semibold mb-2">Higher Timeframe Bias (4H)</h3>
+      <ul class="text-sm text-[var(--muted)] space-y-1.5">
+        <li>Bullish or bearish?</li>
+        <li>What's the trend structure?</li>
+        <li>Premium or discount?</li>
+        <li>Approaching an HTF point of interest?</li>
+        <li class="text-[var(--gold-soft)]">No bias = no trade</li>
+      </ul>
+    </div>
+
+    <div class="card rounded-2xl p-5 transition-colors">
+      <p class="mono text-xs text-[var(--gold-soft)] mb-2">03</p>
+      <h3 class="font-semibold mb-2">Liquidity</h3>
+      <p class="text-sm text-[var(--muted)] mb-2">Wait for liquidity to be taken first — daily high/low, Asian or London high/low, equal highs/lows, internal liquidity.</p>
+      <p class="text-sm text-[var(--gold-soft)]">Liquidity must be engineered before entry.</p>
+    </div>
+
+    <div class="card rounded-2xl p-5 transition-colors">
+      <p class="mono text-xs text-[var(--gold-soft)] mb-2">04</p>
+      <h3 class="font-semibold mb-2">Market Structure</h3>
+      <p class="text-sm text-[var(--muted)] mb-2">Need one, clearly: a CHoCH or an MSS.</p>
+      <p class="text-sm text-[var(--gold-soft)]">No clear shift = no entry.</p>
+    </div>
+
+    <div class="card rounded-2xl p-5 transition-colors">
+      <p class="mono text-xs text-[var(--gold-soft)] mb-2">05</p>
+      <h3 class="font-semibold mb-2">Displacement</h3>
+      <p class="text-sm text-[var(--muted)] mb-2">After CHoCH, a strong impulsive candle: body dominates, breaks structure aggressively, leaves an imbalance / FVG.</p>
+      <p class="text-sm text-[var(--gold-soft)]">Weak candles = skip.</p>
+    </div>
+
+    <div class="card rounded-2xl p-5 transition-colors">
+      <p class="mono text-xs text-[var(--gold-soft)] mb-2">06</p>
+      <h3 class="font-semibold mb-2">Point of Interest</h3>
+      <p class="text-sm text-[var(--muted)]">Entry only inside an Order Block, Fair Value Gap, Breaker Block, or Mitigation Block. Confluence is preferred.</p>
+    </div>
+
+    <div class="card rounded-2xl p-5 transition-colors">
+      <p class="mono text-xs text-[var(--gold-soft)] mb-2">07</p>
+      <h3 class="font-semibold mb-2">Entry Trigger</h3>
+      <p class="text-sm text-[var(--muted)] mb-2">Enter only after a retest of the POI with lower-timeframe (M5/M1) confirmation — rejection, engulfing, strong displacement.</p>
+      <p class="text-sm text-[var(--gold-soft)]">No confirmation = wait.</p>
+    </div>
+
+    <div class="card rounded-2xl p-5 transition-colors">
+      <p class="mono text-xs text-[var(--gold-soft)] mb-2">08</p>
+      <h3 class="font-semibold mb-2">Stop Loss</h3>
+      <p class="text-sm text-[var(--muted)]">Always placed above the swing high or below the swing low. Never random.</p>
+    </div>
+
+    <div class="card rounded-2xl p-5 transition-colors">
+      <p class="mono text-xs text-[var(--gold-soft)] mb-2">09</p>
+      <h3 class="font-semibold mb-2">Take Profit</h3>
+      <p class="text-sm text-[var(--muted)]">Minimum 1:3 RR. Targets: opposing liquidity, equal highs/lows, previous swing, or the HTF target.</p>
+    </div>
+
+    <div class="card rounded-2xl p-5 transition-colors">
+      <p class="mono text-xs text-[var(--gold-soft)] mb-2">10</p>
+      <h3 class="font-semibold mb-2">Trade Invalidation</h3>
+      <p class="text-sm text-[var(--muted)]">Cancel the trade if displacement fails, structure breaks down, the POI is violated, news disrupts the setup, or HTF bias flips.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section id="checklist" class="border-y border-[var(--line)] bg-[var(--panel)]/40">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <p class="mono text-xs text-[var(--gold-soft)] mb-2">02 — LIVE FORMAT</p>
+    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">Chart Analysis Checklist</h2>
+    <p class="text-[var(--muted)] mb-10 max-w-2xl">Every chart gets run through this exact readout before a verdict is called.</p>
+
+    <div class="card rounded-2xl overflow-hidden">
+      <div class="flex items-center gap-2 px-5 py-3 border-b border-[var(--line)] bg-black/30">
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--red)]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--gold)]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--green)]"></span>
+        <span class="mono text-xs text-[var(--muted)] ml-2">xauusd_analysis.log</span>
+      </div>
+      <div class="p-5 sm:p-7 mono text-sm leading-8">
+        <p><span class="text-[var(--muted)]">4H Bias&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Bullish / Bearish</p>
+        <p><span class="text-[var(--muted)]">Liquidity Taken&nbsp;</span> — what was swept</p>
+        <p><span class="text-[var(--muted)]">CHoCH&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Yes / No</p>
+        <p><span class="text-[var(--muted)]">Displacement&nbsp;&nbsp;</span> Yes / No</p>
+        <p><span class="text-[var(--muted)]">POI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> exact levels</p>
+        <p><span class="text-[var(--muted)]">Entry&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> Ready / Wait</p>
+        <p><span class="text-[var(--muted)]">SL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> —</p>
+        <p><span class="text-[var(--muted)]">TP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> —</p>
+        <p><span class="text-[var(--muted)]">RR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> 1:3</p>
+        <p><span class="text-[var(--muted)]">Invalidation&nbsp;&nbsp;</span> —</p>
+        <p><span class="text-[var(--muted)]">Confidence&nbsp;&nbsp;&nbsp;</span> /10</p>
+      </div>
+      <div class="border-t border-[var(--line)] px-5 sm:px-7 py-5 flex flex-wrap gap-3">
+        <span class="mono text-xs px-3 py-1.5 rounded-lg bg-[var(--green)]/10 text-[var(--green)] border border-[var(--green)]/25">🟢 A+ EXECUTE</span>
+        <span class="mono text-xs px-3 py-1.5 rounded-lg bg-[var(--gold)]/10 text-[var(--gold-soft)] border border-[var(--gold)]/25">🟡 WAIT</span>
+        <span class="mono text-xs px-3 py-1.5 rounded-lg bg-[var(--red)]/10 text-[var(--red)] border border-[var(--red)]/25">🔴 SKIP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PSYCHOLOGY ================= -->
+<section id="psychology" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+  <p class="mono text-xs text-[var(--gold-soft)] mb-2">03 — MINDSET</p>
+  <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-10">Trading Psychology Rules</h2>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+    <div class="card rounded-xl p-4 text-sm text-[var(--muted)]">Protect capital first.</div>
+    <div class="card rounded-xl p-4 text-sm text-[var(--muted)]">Missing a trade beats forcing one.</div>
+    <div class="card rounded-xl p-4 text-sm text-[var(--muted)]">Wait for confirmation.</div>
+    <div class="card rounded-xl p-4 text-sm text-[var(--muted)]">Don't revenge trade.</div>
+    <div class="card rounded-xl p-4 text-sm text-[var(--muted)]">One A+ trade is enough.</div>
+    <div class="card rounded-xl p-4 text-sm text-[var(--muted)]">Losses are part of the process — journal and move on.</div>
+    <div class="card rounded-xl p-4 text-sm text-[var(--muted)] sm:col-span-2 lg:col-span-3">Follow your plan, not your emotions.</div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="border-t border-[var(--line)] bg-[var(--panel)]/40">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <div class="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16 items-start">
+
+      <div>
+        <p class="mono text-xs text-[var(--gold-soft)] mb-2">04 — CONTACT</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-4">Say hello 👋</h2>
+        <p class="text-[var(--muted)] mb-8 max-w-md leading-relaxed">
+          Questions about the A+ Strategy, collaborations, or just following the journey — reach out directly.
+        </p>
+
+        <div class="space-y-4">
+          <a href="tel:+2348030747636" class="flex items-center gap-3 card rounded-xl px-4 py-3.5 hover:border-[var(--gold)]/40 transition-colors">
+            <span class="w-9 h-9 rounded-lg bg-[var(--gold)]/10 flex items-center justify-center text-[var(--gold-soft)]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <div>
+              <p class="text-xs text-[var(--muted)]">Phone</p>
+              <p class="text-sm font-medium mono">+234 803 074 7636</p>
+            </div>
+          </a>
+
+          <a href="https://x.com/BelloQuantAI" target="_blank" rel="noopener" class="flex items-center gap-3 card rounded-xl px-4 py-3.5 hover:border-[var(--gold)]/40 transition-colors">
+            <span class="w-9 h-9 rounded-lg bg-[var(--gold)]/10 flex items-center justify-center text-[var(--gold-soft)]">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </span>
+            <div>
+              <p class="text-xs text-[var(--muted)]">X / Twitter</p>
+              <p class="text-sm font-medium">@BelloQuantAI</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="card rounded-2xl p-5 sm:p-7">
+        <form id="contactForm" class="flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input type="text" placeholder="Full name" required class="flex-1 min-w-0 text-sm px-3.5 py-3 rounded-xl">
+            <input type="email" placeholder="Email" required class="flex-1 min-w-0 text-sm px-3.5 py-3 rounded-xl">
+          </div>
+          <textarea rows="4" placeholder="What would you like to ask or discuss..." class="text-sm px-3.5 py-3 rounded-xl resize-none"></textarea>
+
+          <div>
+            <label class="text-sm font-medium text-[var(--text)] block mb-2">I need help with...</label>
+            <div id="serviceTags" class="flex flex-wrap gap-1.5">
+              <!-- populated by JS -->
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="w-full bg-[var(--gold)] text-black text-sm font-semibold py-3.5 rounded-xl hover:bg-[var(--gold-soft)] transition-colors disabled:opacity-60">
+            Send message
+          </button>
+          <p id="successMsg" class="hidden text-center text-sm text-[var(--green)] pt-1">✓ Message noted — expect a reply soon.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-[var(--line)] py-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted)]">
+    <p>© 2026 Bello Academy. Educational content only — not financial advice.</p>
+    <p class="mono">@BelloQuantAI</p>
+  </div>
+</footer>
+
+<script>
+  const SERVICES = ['Website', 'Mobile App', 'Web App', 'E-Commerce', 'Visual Identity', '3D & Motion', 'Digital Marketing', 'Growth & Consulting', 'Other'];
+  const selected = new Set();
+  const tagsWrap = document.getElementById('serviceTags');
+
+  function renderTags(){
+    tagsWrap.innerHTML = '';
+    SERVICES.forEach(function(service){
+      const isActive = selected.has(service);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = service;
+      btn.className = 'chip text-xs font-medium px-3 py-2 rounded-lg border ' +
+        (isActive
+          ? 'bg-[var(--gold)]/15 text-[var(--gold-soft)] border-[var(--gold)]'
+          : 'bg-transparent text-[var(--muted)] border-[var(--line)] hover:border-[var(--gold)]/40');
+      btn.addEventListener('click', function(){
+        if (selected.has(service)) selected.delete(service);
+        else selected.add(service);
+        renderTags();
+      });
+      tagsWrap.appendChild(btn);
+    });
+  }
+  renderTags();
+
+  const form = document.getElementById('contactForm');
+  const btn = document.getElementById('submitBtn');
+  const success = document.getElementById('successMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    setTimeout(function(){
+      form.reset();
+      btn.classList.add('hidden');
+      success.classList.remove('hidden');
+    }, 900);
+  });
+</script>
+
+</body>
+</html>
