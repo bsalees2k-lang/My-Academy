@@ -239,11 +239,41 @@
 <!-- ================= TRADE JOURNAL ================= -->
 <section id="journal" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
   <div class="mb-10">
-    <p class="mono text-xs text-[var(--gold-soft)] mb-2">03 — LIVE JOURNAL</p>
+    <p class="mono text-xs text-[var(--gold-soft)] mb-2">03 — TRADE JOURNAL</p>
     <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">Trade Journal</h2>
-    <p class="text-[var(--muted)] max-w-2xl">Every trade I take gets posted live on X first. This feed pulls straight from <a href="https://x.com/BelloQuantAI" target="_blank" rel="noopener" class="text-[var(--gold-soft)] hover:underline">@BelloQuantAI</a> — no separate uploading needed.</p>
+    <p class="text-[var(--muted)] max-w-2xl">Weekly results logged below, plus the full live feed from <a href="https://x.com/BelloQuantAI" target="_blank" rel="noopener" class="text-[var(--gold-soft)] hover:underline">@BelloQuantAI</a> underneath.</p>
   </div>
 
+  <!-- Stats bar -->
+  <div id="statsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"></div>
+
+  <!-- Results table -->
+  <div class="card rounded-2xl overflow-hidden mb-10">
+    <div class="flex items-center gap-2 px-5 py-3 border-b border-[var(--line)] bg-black/30">
+      <span class="w-2.5 h-2.5 rounded-full bg-[var(--red)]"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-[var(--gold)]"></span>
+      <span class="w-2.5 h-2.5 rounded-full bg-[var(--green)]"></span>
+      <span class="mono text-xs text-[var(--muted)] ml-2">trade_results.log</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left text-[var(--muted)] mono text-xs border-b border-[var(--line)]">
+            <th class="px-5 py-3 font-medium">Date</th>
+            <th class="px-5 py-3 font-medium">Pair</th>
+            <th class="px-5 py-3 font-medium">Direction</th>
+            <th class="px-5 py-3 font-medium">Result</th>
+            <th class="px-5 py-3 font-medium">RR</th>
+            <th class="px-5 py-3 font-medium">Note</th>
+          </tr>
+        </thead>
+        <tbody id="tradeRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Live X feed -->
+  <p class="mono text-xs text-[var(--gold-soft)] mb-3">Live feed</p>
   <div class="card rounded-2xl overflow-hidden">
     <div class="flex items-center gap-2 px-5 py-3 border-b border-[var(--line)] bg-black/30">
       <span class="w-2.5 h-2.5 rounded-full bg-[var(--red)]"></span>
@@ -252,7 +282,7 @@
       <span class="mono text-xs text-[var(--muted)] ml-2">@BelloQuantAI — live feed</span>
     </div>
     <div class="p-2 sm:p-4" style="min-height:480px;">
-      <a class="twitter-timeline" data-theme="dark" data-height="600" data-chrome="noheader nofooter noborders transparent" href="https://twitter.com/BelloQuantAI?ref_src=twsrc%5Etfw">Tweets by BelloQuantAI</a>
+      <a class="twitter-timeline" data-theme="dark" data-height="700" data-chrome="noheader nofooter noborders transparent" href="https://twitter.com/BelloQuantAI?ref_src=twsrc%5Etfw">Tweets by BelloQuantAI</a>
       <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
     </div>
   </div>
@@ -388,6 +418,59 @@
     });
   }
   renderTags();
+
+  // ============ TRADE JOURNAL ============
+  // Add a new trade by copying a line below and editing the values.
+  // result: 'win', 'loss', or 'be' (breakeven) — rr: number (0 for BE) — direction: 'Long' or 'Short'
+  const TRADES = [
+    { date: '2026-07-23', pair: 'XAUUSD', direction: 'Short', result: 'be',   rr: 0, note: 'Closed at breakeven' },
+    { date: '2026-07-23', pair: 'BTCUSD', direction: 'Short', result: 'win',  rr: 3, note: '1H sell zone, structure break' },
+    { date: '2026-07-22', pair: 'EURUSD', direction: 'Long',  result: 'win',  rr: 3, note: '1H buy zone, structure break' },
+  ];
+
+  function renderTrades(){
+    const rows = document.getElementById('tradeRows');
+    const statsBar = document.getElementById('statsBar');
+    if (!rows || !statsBar) return;
+
+    rows.innerHTML = TRADES.map(function(t){
+      let badge;
+      if (t.result === 'win') badge = '<span class="mono text-xs px-2.5 py-1 rounded-md bg-[var(--green)]/10 text-[var(--green)] border border-[var(--green)]/25">WIN</span>';
+      else if (t.result === 'loss') badge = '<span class="mono text-xs px-2.5 py-1 rounded-md bg-[var(--red)]/10 text-[var(--red)] border border-[var(--red)]/25">LOSS</span>';
+      else badge = '<span class="mono text-xs px-2.5 py-1 rounded-md bg-[var(--gold)]/10 text-[var(--gold-soft)] border border-[var(--gold)]/25">BE</span>';
+      const rrColor = t.result === 'win' ? 'text-[var(--green)]' : (t.result === 'loss' ? 'text-[var(--red)]' : 'text-[var(--gold-soft)]');
+      const rrDisplay = t.result === 'be' ? '0R' : (t.rr > 0 ? '+' : '') + t.rr + 'R';
+      return '<tr class="border-b border-[var(--line)] last:border-0">' +
+        '<td class="px-5 py-3 mono text-xs text-[var(--muted)] whitespace-nowrap">' + t.date + '</td>' +
+        '<td class="px-5 py-3 font-medium whitespace-nowrap">' + t.pair + '</td>' +
+        '<td class="px-5 py-3 text-[var(--muted)] whitespace-nowrap">' + t.direction + '</td>' +
+        '<td class="px-5 py-3">' + badge + '</td>' +
+        '<td class="px-5 py-3 mono ' + rrColor + '">' + rrDisplay + '</td>' +
+        '<td class="px-5 py-3 text-[var(--muted)]">' + t.note + '</td>' +
+      '</tr>';
+    }).join('');
+
+    const total = TRADES.length;
+    const wins = TRADES.filter(function(t){ return t.result === 'win'; }).length;
+    const losses = TRADES.filter(function(t){ return t.result === 'loss'; }).length;
+    const be = TRADES.filter(function(t){ return t.result === 'be'; }).length;
+    const winRate = total ? Math.round((wins / total) * 100) : 0;
+    const totalR = TRADES.reduce(function(sum, t){ return sum + t.rr; }, 0);
+
+    const stats = [
+      { label: 'Total Trades', value: total },
+      { label: 'Win Rate', value: winRate + '%' },
+      { label: 'W / L / BE', value: wins + ' / ' + losses + ' / ' + be },
+      { label: 'Net R', value: (totalR > 0 ? '+' : '') + totalR + 'R' },
+    ];
+    statsBar.innerHTML = stats.map(function(s){
+      return '<div class="card rounded-xl p-4 text-center">' +
+        '<p class="text-xl sm:text-2xl font-semibold text-[var(--gold-soft)] mono">' + s.value + '</p>' +
+        '<p class="text-xs text-[var(--muted)] mt-1">' + s.label + '</p>' +
+      '</div>';
+    }).join('');
+  }
+  renderTrades();
 
   const form = document.getElementById('contactForm');
   const btn = document.getElementById('submitBtn');
